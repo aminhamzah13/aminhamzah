@@ -24,7 +24,7 @@
       ? 'No repos for this framework.'
       : value === 'all'
         ? 'Showing all frameworks.'
-        : 'Showing ' + document.querySelector('.filter[data-filter="' + value + '"]').textContent + ' repos.';
+        : 'Showing ' + document.querySelector('.filter[data-filter="' + value + '"]').textContent + '.';
 
     if (updateUrl) {
       var url = new URL(location.href);

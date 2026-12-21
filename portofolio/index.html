@@ -25,7 +25,7 @@
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=1">
   <script>document.documentElement.classList.remove('no-js');</script>
-  <script src="script.js?v=1" defer></script>
+  <script src="script.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#repos">Skip to repos</a>
@@ -58,6 +58,9 @@
         <button type="button" class="filter" data-filter="cypress" aria-pressed="false">Cypress</button>
         <button type="button" class="filter" data-filter="selenium" aria-pressed="false">Selenium</button>
         <button type="button" class="filter" data-filter="karate" aria-pressed="false">Karate</button>
+        <button type="button" class="filter" data-filter="katalon" aria-pressed="false">Katalon</button>
+        <button type="button" class="filter" data-filter="appium" aria-pressed="false">Appium</button>
+        <button type="button" class="filter" data-filter="postman" aria-pressed="false">Postman</button>
       </div>
       <p class="sr-only" id="filter-status" aria-live="polite"></p>
 
@@ -145,6 +148,30 @@
             <p class="repo-meta">Java <span aria-hidden="true">&middot;</span> Updated Dec 2023</p>
           </li>
         </ul>
+      </section>
+
+      <section class="card framework" data-framework="katalon" aria-labelledby="fw-katalon">
+        <div class="fw-head">
+          <h2 id="fw-katalon">Katalon</h2>
+          <span class="soon">Coming soon</span>
+        </div>
+        <p class="fw-sub">Web, mobile and API tests from one tool, scripted in Groovy.</p>
+      </section>
+
+      <section class="card framework" data-framework="appium" aria-labelledby="fw-appium">
+        <div class="fw-head">
+          <h2 id="fw-appium">Appium</h2>
+          <span class="soon">Coming soon</span>
+        </div>
+        <p class="fw-sub">Native and hybrid mobile app tests on Android and iOS.</p>
+      </section>
+
+      <section class="card framework" data-framework="postman" aria-labelledby="fw-postman">
+        <div class="fw-head">
+          <h2 id="fw-postman">Postman</h2>
+          <span class="soon">Coming soon</span>
+        </div>
+        <p class="fw-sub">API collections and checks, run from the command line with Newman.</p>
       </section>
 
       <section class="card empty" id="empty-state" aria-labelledby="empty-title" hidden>
