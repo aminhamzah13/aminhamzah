@@ -693,7 +693,7 @@ html[data-mode="lite"] .view-full { display: none; }
 
 /* Side projects D */
 .side-projects { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
-.side-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.side-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .side-tile { display: flex; flex-direction: column; gap: 6px; padding: 24px; transition: transform var(--t-base); }
 .side-tile:hover { transform: translateY(var(--lift-lg)); }
 .side-name { color: var(--text-primary); font-size: 19px; font-weight: 600; line-height: 1.35; }

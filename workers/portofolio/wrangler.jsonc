@@ -1,0 +1,16 @@
+// Worker untuk portofolio.aminhamzah.com. Halamannya disajikan GitHub Pages di aminhamzah.com/portofolio/;
+// Worker ini hanya meneruskan request, jadi perubahan di folder portofolio/ langsung terlihat setelah Pages selesai build.
+// Deploy: dari folder ini jalankan `npx wrangler deploy` (login sekali dengan `npx wrangler login`).
+{
+  "name": "portofolio-aminhamzah",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-09-01",
+
+  // DNS dan sertifikat https dibuat otomatis oleh Cloudflare saat deploy (syaratnya aminhamzah.com dikelola di Cloudflare).
+  "routes": [
+    { "pattern": "portofolio.aminhamzah.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+
+  "observability": { "enabled": true }
+}
