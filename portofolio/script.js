@@ -1,46 +1,40 @@
 (function () {
-  var filters = document.querySelectorAll('.filter');
-  var cards = document.querySelectorAll('.framework');
-  var empty = document.getElementById('empty-state');
-  var status = document.getElementById('filter-status');
+  var buttons = Array.from(document.querySelectorAll('.fw-button'));
+  var locator = document.getElementById('locator');
 
-  function apply(value, updateUrl) {
-    var shown = 0;
-
-    cards.forEach(function (card) {
-      var match = value === 'all' || card.dataset.framework === value;
-      card.hidden = !match;
-      card.classList.toggle('is-shown', match);
-      if (match) shown++;
-    });
-
-    filters.forEach(function (btn) {
-      btn.setAttribute('aria-pressed', String(btn.dataset.filter === value));
-    });
-
-    empty.hidden = shown > 0;
-    if (!updateUrl && shown > 0) return;
-    status.textContent = shown === 0
-      ? 'No repos for this framework.'
-      : value === 'all'
-        ? 'Showing all frameworks.'
-        : 'Showing ' + document.querySelector('.filter[data-filter="' + value + '"]').textContent + '.';
-
-    if (updateUrl) {
-      var url = new URL(location.href);
-      if (value === 'all') url.searchParams.delete('framework');
-      else url.searchParams.set('framework', value);
-      history.replaceState(null, '', url);
-    }
+  function panelOf(btn) {
+    return document.getElementById(btn.getAttribute('aria-controls'));
   }
 
-  document.addEventListener('click', function (event) {
-    var btn = event.target.closest('[data-filter]');
-    if (!btn) return;
-    apply(btn.dataset.filter, true);
-    if (btn.closest('#empty-state')) filters[0].focus();
+  function open(selected) {
+    buttons.forEach(function (btn) {
+      btn.setAttribute('aria-expanded', String(btn === selected));
+      panelOf(btn).classList.toggle('is-open', btn === selected);
+    });
+    document.getElementById('panel-unknown').classList.toggle('is-open', !selected);
+    locator.hidden = !selected;
+    if (selected) locator.textContent = selected.dataset.locator;
+  }
+
+  buttons.forEach(function (btn) {
+    var count = panelOf(btn).querySelectorAll('.repo').length;
+    if (count) {
+      var label = document.createElement('span');
+      label.className = 'fw-count';
+      label.textContent = count + (count === 1 ? ' repo' : ' repos');
+      btn.append(' ', label);
+    }
+
+    btn.addEventListener('click', function () {
+      open(btn);
+      var url = new URL(location.href);
+      url.searchParams.set('framework', btn.dataset.framework);
+      history.replaceState(null, '', url);
+    });
   });
 
-  var initial = new URLSearchParams(location.search).get('framework');
-  apply(initial ? initial.toLowerCase() : 'all', false);
+  var requested = new URLSearchParams(location.search).get('framework');
+  open(requested
+    ? buttons.find(function (btn) { return btn.dataset.framework === requested.toLowerCase(); })
+    : buttons.find(function (btn) { return btn.querySelector('.fw-count'); }) || buttons[0]);
 })();

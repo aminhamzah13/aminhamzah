@@ -22,6 +22,7 @@
   --bg: #0E0E0D;
   --surface-raised: #1B1A18;
   --surface-2: #FFFFFF0D;
+  --surface-pressed: #FFFFFF24;
 
   --text-primary: #EDEDEC;
   --text-secondary: #BDBCB6;
@@ -33,7 +34,7 @@
   --border-subtle: #FFFFFF14;
 
   --accent: #8FD9A8;
-  --accent-border: #8FD9A840;
+  --accent-wash: #8FD9A81A;
 
   --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -45,7 +46,6 @@
   --hair-stroke: linear-gradient(135deg, #FFFFFF4D 0%, #FFFFFF0F 35%, #FFFFFF0A 70%, #FFFFFF1A 100%);
 
   --ease-out: cubic-bezier(.22, 1, .36, 1);
-  --t-fast: .15s var(--ease-out);
   --t-base: .25s var(--ease-out);
 }
 
@@ -66,6 +66,7 @@ body {
 }
 
 h1, h2, h3, p, ul { margin: 0; }
+h2, h3 { font: inherit; }
 ul { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -94,89 +95,64 @@ hr { margin: 0; border: 0; }
 main:focus { outline: none; }
 
 /* ---------- Layout ---------- */
-.page, .repos { display: flex; flex-direction: column; align-items: center; gap: var(--stack-gap, 20px); width: 100%; }
-.page { padding: 48px 12px 96px; }
+.page { container-type: inline-size; max-width: 1200px; margin: 0 auto; padding: 24px 20px 40px; }
 
-/* ---------- Card (hairline recipe from the Lite view) ---------- */
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  width: min(520px, 100%);
-  padding: 32px;
-  border-radius: var(--radius-card);
-  background: var(--hair-bg);
-}
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: var(--hair-stroke);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  pointer-events: none;
-}
-.card[hidden] { display: none; }
-
-.divider { height: 1px; background: linear-gradient(90deg, #FFFFFF00 0%, #FFFFFF17 50%, #FFFFFF00 100%); }
-
-/* ---------- Intro ---------- */
-.intro-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-
+/* ---------- Topbar ---------- */
+/* On small screens the profile link reads after the intro. */
+header { display: flex; flex-direction: column; }
+.topbar { display: contents; }
+.identity { display: flex; align-items: center; gap: 14px; }
 .avatar {
   position: relative;
-  flex: 0 0 64px;
-  width: 64px;
-  height: 64px;
+  flex: 0 0 48px;
+  height: 48px;
   overflow: hidden;
-  border: 2px solid var(--accent-border);
+  border: 2px solid var(--border);
   border-radius: 50%;
   background: var(--surface-raised);
 }
 .avatar img { position: absolute; top: 4%; left: -9%; width: 118%; max-width: none; height: auto; }
+.name { color: var(--text-primary); font-size: 16px; font-weight: 600; line-height: 22px; }
+.role { display: block; margin-top: 2px; color: var(--text-secondary); font-size: 14px; font-weight: 400; line-height: 20px; }
 
-.pill-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: var(--radius-pill);
-  background: #FFFFFF08;
-  box-shadow: inset 0 0 0 1px var(--border-subtle);
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 500;
-  transition: color var(--t-base), background-color var(--t-base);
+.text-link, .repo-name { color: var(--text-primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.text-link:hover, .repo-name:hover, .footer a:hover { text-decoration-thickness: 2px; }
+.text-link:active, .repo-name:active { color: var(--text-secondary); }
+.text-link { display: inline-flex; align-items: center; order: 1; align-self: flex-start; min-height: 44px; margin-bottom: 28px; font-size: 15px; font-weight: 500; line-height: 1.4; }
+
+/* ---------- Headline ---------- */
+/* The h1 is boxed like an element picked in a test inspector; the tag is the locator the open framework would use. */
+.headline { padding-top: 32px; }
+h1 {
+  padding: 6px 14px 14px;
+  border: 1px solid var(--accent);
+  background: var(--accent-wash);
+  color: var(--text-primary);
+  /* Fills the box: "Automation" is about 5.3em wide. */
+  font-size: min(84px, calc((100cqw - 30px) / 5.33));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.04em;
 }
-.pill-link:hover { color: var(--text-primary); background: var(--surface-2); }
-
-.intro-title { display: flex; flex-direction: column; gap: 4px; }
-h1 { color: var(--text-primary); font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -0.6px; }
-.role { font-size: 15px; line-height: 1.4; }
-
-/* Mirrors the status chip on aminhamzah.com: the identity motif shared by both sites. */
-.status-chip {
-  position: relative;
-  display: inline-flex;
-  align-self: flex-start;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 12px;
-  border-radius: 10px;
-  background: var(--hair-bg);
-  color: var(--text-secondary);
+.locator {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 10px;
+  background: var(--accent);
+  color: var(--text-inverse);
   font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.3;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  white-space: nowrap;
+  font-size: 13px;
+  line-height: 20px;
 }
-.status-chip::before {
+.locator[hidden] { display: none; }
+
+.lead { max-width: 800px; padding: 28px 0 8px; color: var(--text-primary); font-size: 17px; line-height: 27px; }
+
+/* ---------- Stage: framework list and panel (hairline recipe from the Lite view) ---------- */
+/* Each panel follows its own row in the source: an accordion on small screens, list and detail from 760px. */
+.stage { position: relative; padding: 9px; border-radius: var(--radius-card); background: var(--hair-bg); }
+.stage::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -188,79 +164,101 @@ h1 { color: var(--text-primary); font-size: 28px; font-weight: 600; line-height:
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   pointer-events: none;
 }
-.status-sep { width: 1px; height: 12px; background: var(--border); }
-.status-meta { color: var(--text-meta); }
 
-.lead { color: var(--text-primary); font-size: 17px; line-height: 1.6; }
-
-/* ---------- Filters ---------- */
-.filters { display: flex; flex-wrap: wrap; gap: 6px; }
-.no-js .filters { display: none; }
-
-.filter {
-  min-height: 44px;
+.fw-row + .panel + .fw-row { margin-top: 4px; }
+.fw-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
   padding: 0 16px;
   border-radius: var(--radius-pill);
-  background: #FFFFFF08;
-  box-shadow: inset 0 0 0 1px var(--border-subtle);
   color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.3;
-  transition: background-color var(--t-base), color var(--t-base), transform var(--t-fast);
-}
-.filter:hover { color: var(--text-primary); background: var(--surface-2); }
-.filter[aria-pressed="true"] { background: var(--primary); box-shadow: none; color: var(--text-inverse); }
-.filter:active { transform: scale(.97); }
-
-.text-link {
-  align-self: flex-start;
-  color: var(--accent);
-  font-size: 14px;
+  font-size: 22px;
   font-weight: 600;
-  line-height: 1.4;
-  text-decoration: underline;
-  text-decoration-color: var(--accent-border);
-  text-underline-offset: 3px;
-  transition: text-decoration-color var(--t-base);
+  line-height: 28px;
+  letter-spacing: -.02em;
+  text-align: left;
 }
-.text-link:hover { text-decoration-color: var(--accent); }
+/* The transition sits on hover only, so picking the first framework on load does not fade. */
+.fw-button:hover { background: var(--surface-2); color: var(--text-primary); transition: background-color var(--t-base), color var(--t-base); }
+.fw-button:active { background: var(--surface-pressed); color: var(--text-primary); }
+.fw-button:focus-visible { border-radius: var(--radius-pill); outline-offset: 0; }
+.fw-button[aria-expanded="true"] { background: var(--primary); color: var(--text-inverse); }
+.fw-button[aria-expanded="true"]:focus-visible { outline-offset: 2px; }
+.fw-count { color: var(--text-meta); font-family: var(--font-mono); font-size: 13px; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
+.fw-button[aria-expanded="true"] .fw-count { color: inherit; }
 
-/* ---------- Framework cards ---------- */
-.fw-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.framework h2, .empty h2 { color: var(--text-primary); font-size: 17px; font-weight: 600; line-height: 1.4; letter-spacing: -0.2px; }
-.fw-count { color: var(--accent); font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
-.fw-sub { font-size: 14px; line-height: 1.6; }
+.panel { display: none; padding: 16px 16px 24px; }
+.panel.is-open { display: block; }
+.fw-sub { color: var(--text-primary); font-size: 16px; line-height: 25px; }
+.soon { margin-top: 16px; color: var(--text-meta); font-family: var(--font-mono); font-size: 13px; line-height: 1.3; }
+.unknown-title { color: var(--text-primary); font-size: 22px; font-weight: 600; line-height: 28px; letter-spacing: -.02em; }
+.unknown-text { margin-top: 12px; font-size: 16px; line-height: 25px; }
 
-.repo-list { display: flex; flex-direction: column; gap: 20px; }
-.repo { display: flex; flex-direction: column; gap: 6px; }
-.repo::before { content: ""; height: 1px; margin-bottom: 14px; background: linear-gradient(90deg, #FFFFFF00 0%, #FFFFFF17 50%, #FFFFFF00 100%); }
-
-.repo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.repo-list { display: flex; flex-direction: column; gap: 32px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-subtle); }
 /* Mono for repo names: they are code identifiers, read character by character. */
-.repo-name { min-width: 0; color: var(--text-primary); font-family: var(--font-mono); font-size: 15px; font-weight: 400; line-height: 1.4; overflow-wrap: anywhere; }
-.soon { flex-shrink: 0; color: var(--text-meta); font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
-.repo-desc { font-size: 14px; line-height: 1.6; }
-.repo-meta { color: var(--text-meta); font-family: var(--font-mono); font-size: 12px; line-height: 1.5; }
+.repo-name { display: inline-block; padding: 8px 0; font-family: var(--font-mono); font-size: 18px; line-height: 28px; overflow-wrap: anywhere; }
+.repo-desc { margin-top: 4px; font-size: 16px; line-height: 25px; }
+.repo-meta { display: flex; flex-wrap: wrap; column-gap: 24px; margin-top: 4px; color: var(--text-meta); font-family: var(--font-mono); font-size: 13px; line-height: 22px; }
 
 /* ---------- Footer ---------- */
-.footer { display: flex; align-items: center; gap: 8px; padding-top: 8px; color: var(--text-meta); font-family: var(--font-mono); font-size: 12px; }
-.footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; transition: color var(--t-base); }
-.footer a:hover { color: var(--text-primary); }
+.footer { display: flex; align-items: center; gap: 8px; padding-top: 16px; color: var(--text-meta); font-size: 14px; }
+.footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
-/* ---------- Mobile ---------- */
-@media (max-width: 767px) {
-  :root { --stack-gap: 12px; }
-  .page { padding: 24px 12px 64px; }
-  .card { padding: 24px; }
-  .text-link { padding: 12px 0; }
+/* ---------- List and detail ---------- */
+@media (min-width: 760px) {
+  .page { padding: 32px 40px 48px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .text-link { align-self: auto; margin: 0; }
+  .headline { padding-top: 40px; }
+  /* One line: "Automation repos" is about 7.9em wide. */
+  h1 { padding: 0 20px 14px; font-size: min(136px, calc((100cqw - 42px) / 7.93)); line-height: 1.1; white-space: nowrap; }
+  .locator { padding: 6px 12px; font-size: 15px; line-height: 22px; }
+  .lead { padding: 36px 0 40px; font-size: 21px; line-height: 32px; }
+
+  /* The last row takes the extra height of a long panel, so the framework rows keep theirs. */
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: repeat(7, auto) 1fr; padding: 1px; }
+  .fw-row { grid-column: 1; padding: 0 12px; }
+  .fw-row:nth-of-type(1) { margin-top: 12px; }
+  .fw-row:nth-of-type(7) { margin-bottom: 12px; }
+  .fw-button { min-height: 60px; }
+  .panel { grid-column: 2; grid-row: 1 / -1; padding: 28px 32px; border-left: 1px solid var(--border-subtle); }
+
+  .fw-sub { font-size: 17px; line-height: 27px; }
+  /* With no repos yet, the description is all the panel has, so it carries the size. */
+  .fw-sub:has(+ .soon) { font-size: 28px; font-weight: 600; line-height: 36px; letter-spacing: -.02em; }
+  .soon { font-size: 14px; }
+  .unknown-title { font-size: 26px; line-height: 32px; }
+  .unknown-text { font-size: 17px; line-height: 27px; }
+
+  .repo-list { margin-top: 24px; padding-top: 24px; }
+  .repo-name { font-size: 24px; }
+  .repo-desc { font-size: 17px; line-height: 27px; }
+  .footer { padding-top: 24px; }
 }
 
-/* Filtering swaps cards in place; a short fade tells the eye the list changed. */
-.framework.is-shown { animation: fade-in var(--t-base); }
-@keyframes fade-in { from { opacity: 0; } }
+@media (min-width: 1100px) {
+  .page { padding: 40px 40px 56px; }
+  .headline { padding-top: 52px; }
+  .lead { font-size: 24px; line-height: 36px; }
+  .fw-row { padding: 0 16px; }
+  .fw-row:nth-of-type(1) { margin-top: 16px; }
+  .fw-row:nth-of-type(7) { margin-bottom: 16px; }
+  .fw-button { padding: 0 24px; font-size: 26px; line-height: 32px; }
+  .panel { padding: 32px 40px 36px; }
+  .fw-sub:has(+ .soon) { font-size: 36px; line-height: 44px; }
+  .soon { margin-top: 20px; font-size: 15px; }
+}
+
+/* Without the script every panel is open, one after the other. */
+.no-js .stage { display: block; padding: 9px; }
+.no-js .panel { display: block; border-left: 0; }
+.no-js #panel-unknown { display: none; }
+.no-js .fw-button { background: none; color: var(--text-primary); cursor: default; }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --t-fast: 0s; --t-base: 0s; }
-  .framework.is-shown { animation: none; }
+  :root { --t-base: 0s; }
 }

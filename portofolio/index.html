@@ -23,114 +23,94 @@
   <meta property="og:image" content="https://aminhamzah.com/images/og-image.jpg?v=6">
 
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script>document.documentElement.classList.remove('no-js');</script>
-  <script src="script.js?v=2" defer></script>
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#repos">Skip to repos</a>
 
   <div class="page">
-    <header class="card intro">
-      <div class="intro-top">
-        <span class="avatar">
-          <img src="images/avatar-v5-128.webp" alt="" width="128" height="117">
-        </span>
-        <a class="pill-link" href="https://aminhamzah.com/">aminhamzah.com</a>
+    <header>
+      <div class="topbar">
+        <div class="identity">
+          <span class="avatar">
+            <img src="images/avatar-v5-128.webp" alt="" width="128" height="117">
+          </span>
+          <p class="name">Amin Hamzah <span class="role">QA Engineer</span></p>
+        </div>
+        <a class="text-link" href="https://aminhamzah.com/?mode=full">Background and experience on aminhamzah.com</a>
       </div>
 
-      <div class="intro-title">
+      <div class="headline">
         <h1>Automation repos</h1>
-        <p class="role">Amin Hamzah, QA Engineer</p>
+        <code class="locator" id="locator" aria-hidden="true">findTestObject('Home/h1_title')</code>
       </div>
-
-      <p class="status-chip">
-        <span>Test automation</span>
-        <span class="status-sep" aria-hidden="true"></span>
-        <span class="status-meta">By framework</span>
-      </p>
 
       <p class="lead">The test suites I write for web and API, sorted by the framework they run on. Repos are added here as they are published.</p>
-
-      <div class="filters" role="group" aria-label="Filter by framework">
-        <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="filter" data-filter="katalon" aria-pressed="false">Katalon</button>
-        <button type="button" class="filter" data-filter="playwright" aria-pressed="false">Playwright</button>
-        <button type="button" class="filter" data-filter="cypress" aria-pressed="false">Cypress</button>
-        <button type="button" class="filter" data-filter="selenium" aria-pressed="false">Selenium</button>
-        <button type="button" class="filter" data-filter="karate" aria-pressed="false">Karate</button>
-        <button type="button" class="filter" data-filter="appium" aria-pressed="false">Appium</button>
-        <button type="button" class="filter" data-filter="postman" aria-pressed="false">Postman</button>
-      </div>
-      <p class="sr-only" id="filter-status" aria-live="polite"></p>
-
-      <hr class="divider">
-
-      <a class="text-link" href="https://aminhamzah.com/?mode=full">Background and experience on aminhamzah.com</a>
     </header>
 
-    <main id="repos" class="repos" tabindex="-1">
-      <section class="card framework" data-framework="katalon" aria-labelledby="fw-katalon">
-        <div class="fw-head">
-          <h2 id="fw-katalon">Katalon</h2>
-          <span class="soon">Coming soon</span>
-        </div>
-        <p class="fw-sub">Web, mobile and API tests from one tool, scripted in Groovy.</p>
-      </section>
+    <main id="repos" tabindex="-1">
+      <!--
+        To publish a repo, replace the "Coming soon" line in its panel with this list.
+        script.js counts the .repo items for the framework row and opens the first framework that has any.
 
-      <section class="card framework" data-framework="playwright" aria-labelledby="fw-playwright">
-        <div class="fw-head">
-          <h2 id="fw-playwright">Playwright</h2>
-          <span class="soon">Coming soon</span>
+        <ul class="repo-list">
+          <li class="repo">
+            <h3><a class="repo-name" href="https://github.com/aminhamzah13/[repo-name]">[repo-name]</a></h3>
+            <p class="repo-desc">[What the suite covers]</p>
+            <p class="repo-meta"><span>[Language]</span> <span>Updated [Mon YYYY]</span></p>
+          </li>
+        </ul>
+      -->
+      <div class="stage">
+        <div class="panel" id="panel-unknown">
+          <h2 class="unknown-title">No repos for this framework yet</h2>
+          <p class="unknown-text">The link you opened asks for a framework that has no repos on this page. Pick one from the list.</p>
         </div>
-        <p class="fw-sub">End-to-end and API tests in Python and TypeScript.</p>
-      </section>
 
-      <section class="card framework" data-framework="cypress" aria-labelledby="fw-cypress">
-        <div class="fw-head">
-          <h2 id="fw-cypress">Cypress</h2>
-          <span class="soon">Coming soon</span>
+        <h2 class="fw-row"><button type="button" class="fw-button" data-framework="katalon" data-locator="findTestObject('Home/h1_title')" aria-expanded="true" aria-controls="panel-katalon"><span>Katalon</span></button></h2>
+        <div class="panel is-open" id="panel-katalon">
+          <p class="fw-sub">Web, mobile and API tests from one tool, scripted in Groovy.</p>
+          <p class="soon">Coming soon</p>
         </div>
-        <p class="fw-sub">End-to-end and API tests that run inside the browser.</p>
-      </section>
 
-      <section class="card framework" data-framework="selenium" aria-labelledby="fw-selenium">
-        <div class="fw-head">
-          <h2 id="fw-selenium">Selenium</h2>
-          <span class="soon">Coming soon</span>
+        <h2 class="fw-row"><button type="button" class="fw-button" data-framework="playwright" data-locator="getByRole('heading', { level: 1 })" aria-expanded="false" aria-controls="panel-playwright"><span>Playwright</span></button></h2>
+        <div class="panel" id="panel-playwright">
+          <p class="fw-sub">End-to-end and API tests in Python and TypeScript.</p>
+          <p class="soon">Coming soon</p>
         </div>
-        <p class="fw-sub">Browser automation in Java with TestNG and WebDriverManager.</p>
-      </section>
 
-      <section class="card framework" data-framework="karate" aria-labelledby="fw-karate">
-        <div class="fw-head">
-          <h2 id="fw-karate">Karate</h2>
-          <span class="soon">Coming soon</span>
+        <h2 class="fw-row"><button type="button" class="fw-button" data-framework="cypress" data-locator="cy.get('h1')" aria-expanded="false" aria-controls="panel-cypress"><span>Cypress</span></button></h2>
+        <div class="panel" id="panel-cypress">
+          <p class="fw-sub">End-to-end and API tests that run inside the browser.</p>
+          <p class="soon">Coming soon</p>
         </div>
-        <p class="fw-sub">API tests written as readable feature files, run with JUnit 5.</p>
-      </section>
 
-      <section class="card framework" data-framework="appium" aria-labelledby="fw-appium">
-        <div class="fw-head">
-          <h2 id="fw-appium">Appium</h2>
-          <span class="soon">Coming soon</span>
+        <h2 class="fw-row"><button type="button" class="fw-button" data-framework="selenium" data-locator="By.tagName(&quot;h1&quot;)" aria-expanded="false" aria-controls="panel-selenium"><span>Selenium</span></button></h2>
+        <div class="panel" id="panel-selenium">
+          <p class="fw-sub">Browser automation in Java with TestNG and WebDriverManager.</p>
+          <p class="soon">Coming soon</p>
         </div>
-        <p class="fw-sub">Native and hybrid mobile app tests on Android and iOS.</p>
-      </section>
 
-      <section class="card framework" data-framework="postman" aria-labelledby="fw-postman">
-        <div class="fw-head">
-          <h2 id="fw-postman">Postman</h2>
-          <span class="soon">Coming soon</span>
+        <h2 class="fw-row"><button type="button" class="fw-button" data-framework="karate" data-locator="match response contains" aria-expanded="false" aria-controls="panel-karate"><span>Karate</span></button></h2>
+        <div class="panel" id="panel-karate">
+          <p class="fw-sub">API tests written as readable feature files, run with JUnit 5.</p>
+          <p class="soon">Coming soon</p>
         </div>
-        <p class="fw-sub">API collections and checks, run from the command line with Newman.</p>
-      </section>
 
-      <section class="card empty" id="empty-state" aria-labelledby="empty-title" hidden>
-        <h2 id="empty-title">No repos for this framework yet</h2>
-        <p class="fw-sub">The link you opened asks for a framework that has no repos on this page.</p>
-        <button type="button" class="text-link" data-filter="all">Show all frameworks</button>
-      </section>
+        <h2 class="fw-row"><button type="button" class="fw-button" data-framework="appium" data-locator="By.TAG_NAME, 'h1'" aria-expanded="false" aria-controls="panel-appium"><span>Appium</span></button></h2>
+        <div class="panel" id="panel-appium">
+          <p class="fw-sub">Native and hybrid mobile app tests on Android and iOS.</p>
+          <p class="soon">Coming soon</p>
+        </div>
+
+        <h2 class="fw-row"><button type="button" class="fw-button" data-framework="postman" data-locator="pm.response.text()" aria-expanded="false" aria-controls="panel-postman"><span>Postman</span></button></h2>
+        <div class="panel" id="panel-postman">
+          <p class="fw-sub">API collections and checks, run from the command line with Newman.</p>
+          <p class="soon">Coming soon</p>
+        </div>
+      </div>
     </main>
 
     <footer class="footer">
