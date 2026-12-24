@@ -209,23 +209,43 @@ h1 {
 .footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 /* ---------- List and detail ---------- */
+/*
+ * The whole page fits the browser window without scrolling, from 580px of height up
+ * (620px below 1100px of width). --grow is the height left above that minimum, 510px
+ * at most. Each size below is its smallest value plus a share of --grow.
+ * A long repo list still scrolls the page.
+ */
 @media (min-width: 760px) {
-  .page { padding: 32px 40px 48px; }
+  /* The lead takes two lines here, which costs 40px. */
+  :root { --grow: clamp(0px, 100dvh - 620px, 510px); --row-min: 44px; }
+  .page { padding: calc(16px + var(--grow) * .047) 40px calc(6px + var(--grow) * .07); }
   .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .text-link { align-self: auto; margin: 0; }
-  .headline { padding-top: 40px; }
-  /* One line: "Automation repos" is about 7.9em wide. */
-  h1 { padding: 0 20px 14px; font-size: min(136px, calc((100cqw - 42px) / 7.93)); line-height: 1.1; white-space: nowrap; }
-  .locator { padding: 6px 12px; font-size: 15px; line-height: 22px; }
-  .lead { padding: 36px 0 40px; font-size: 21px; line-height: 32px; }
+  .headline { padding-top: calc(14px + var(--grow) * .074); }
+  /* One line: "Automation repos" is about 7.9em wide. The box hugs it when the height sets the size. */
+  h1 {
+    width: fit-content;
+    padding: 0 20px calc(6px + var(--grow) * .015);
+    font-size: min(calc(52px + var(--grow) * .25), calc((100cqw - 42px) / 7.93));
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .locator { padding: calc(3px + var(--grow) * .006) 12px; font-size: 15px; line-height: 22px; }
+  .lead {
+    max-width: none;
+    padding: calc(12px + var(--grow) * .047) 0 calc(16px + var(--grow) * .047);
+    font-size: calc(18px + var(--grow) * .006);
+    line-height: calc(26px + var(--grow) * .012);
+  }
 
   /* The last row takes the extra height of a long panel, so the framework rows keep theirs. */
   .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: repeat(7, auto) 1fr; padding: 1px; }
   .fw-row { grid-column: 1; padding: 0 12px; }
-  .fw-row:nth-of-type(1) { margin-top: 12px; }
-  .fw-row:nth-of-type(7) { margin-bottom: 12px; }
-  .fw-button { min-height: 60px; }
-  .panel { grid-column: 2; grid-row: 1 / -1; padding: 28px 32px; border-left: 1px solid var(--border-subtle); }
+  .fw-row + .panel + .fw-row { margin-top: calc(var(--grow) * .008); }
+  .fw-row:nth-of-type(1) { margin-top: calc(8px + var(--grow) * .016); }
+  .fw-row:nth-of-type(7) { margin-bottom: calc(8px + var(--grow) * .016); }
+  .fw-button { min-height: calc(var(--row-min) + var(--grow) * .031); }
+  .panel { grid-column: 2; grid-row: 1 / -1; padding: calc(16px + var(--grow) * .024) 32px calc(12px + var(--grow) * .031); border-left: 1px solid var(--border-subtle); }
 
   .fw-sub { font-size: 17px; line-height: 27px; }
   /* With no repos yet, the description is all the panel has, so it carries the size. */
@@ -234,22 +254,25 @@ h1 {
   .unknown-title { font-size: 26px; line-height: 32px; }
   .unknown-text { font-size: 17px; line-height: 27px; }
 
-  .repo-list { margin-top: 24px; padding-top: 24px; }
+  .repo-list { gap: calc(14px + var(--grow) * .035); margin-top: calc(12px + var(--grow) * .024); padding-top: calc(12px + var(--grow) * .024); }
   .repo-name { font-size: 24px; }
   .repo-desc { font-size: 17px; line-height: 27px; }
-  .footer { padding-top: 24px; }
+  .footer { padding-top: calc(var(--grow) * .047); }
+}
+
+/* A mouse can hit a shorter row than a finger. */
+@media (min-width: 760px) and (pointer: fine) {
+  :root { --row-min: 40px; }
 }
 
 @media (min-width: 1100px) {
-  .page { padding: 40px 40px 56px; }
-  .headline { padding-top: 52px; }
-  .lead { font-size: 24px; line-height: 36px; }
+  :root { --grow: clamp(0px, 100dvh - 580px, 510px); }
+  /* One line: the intro is about 55em wide. */
+  .lead { font-size: min(calc(18px + var(--grow) * .006), calc(100cqw / 55.6)); }
   .fw-row { padding: 0 16px; }
-  .fw-row:nth-of-type(1) { margin-top: 16px; }
-  .fw-row:nth-of-type(7) { margin-bottom: 16px; }
-  .fw-button { padding: 0 24px; font-size: 26px; line-height: 32px; }
-  .panel { padding: 32px 40px 36px; }
-  .fw-sub:has(+ .soon) { font-size: 36px; line-height: 44px; }
+  .fw-button { padding: 0 24px; font-size: calc(22px + var(--grow) * .008); line-height: 32px; }
+  .panel { padding-inline: 40px; }
+  .fw-sub:has(+ .soon) { font-size: calc(28px + var(--grow) * .016); line-height: 1.25; }
   .soon { margin-top: 20px; font-size: 15px; }
 }
 
